@@ -1,42 +1,14 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Mail, Copy, Check, ArrowUpRight, Phone, MessageSquare, MapPin } from "lucide-react"
-import { SiGithub } from "react-icons/si"
-import { FaCode, FaLinkedin } from "react-icons/fa"
+import { useState } from "react"
+import { Mail, Phone, MapPin, Copy, Check, ArrowUpRight, MessageSquare, FileText } from "lucide-react"
+import { SiGithub, SiLeetcode, SiCodechef } from "react-icons/si"
+import { FaLinkedin } from "react-icons/fa"
 
-gsap.registerPlugin(ScrollTrigger)
+const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
 
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!contentRef.current || !sectionRef.current) return
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current!.querySelectorAll(".anim-contact"),
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 78%",
-            toggleActions: "play none none none",
-          },
-        }
-      )
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
 
   const copyEmail = () => {
     navigator.clipboard.writeText("mauryadarsh9140@gmail.com")
@@ -46,177 +18,217 @@ export function Contact() {
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
-      className="relative z-10 overflow-hidden"
+      className="relative z-10 py-20 lg:py-28 border-t border-[var(--border-theme)]"
       style={{
         background: "var(--background-theme)",
         color: "var(--text-theme)",
-        borderTop: "1px solid var(--border-theme)",
       }}
     >
-      <div ref={contentRef} className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         
-        {/* ── Section label ── */}
-        <div className="anim-contact flex items-center gap-3 mb-10">
-          <span className="text-xs font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400">
-            06 / Get In Touch
-          </span>
-          <div className="flex-1 h-px bg-[var(--border-theme)]" />
+        {/* Slide Header */}
+        <div className="flex items-center justify-between gap-4 mb-12 pb-4 border-b border-[var(--border-theme)]">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-1 bg-[#1D2D50] dark:bg-blue-500 rounded-full" />
+            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
+              — CONTACT
+            </h2>
+          </div>
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1D2D50] dark:bg-blue-500" />
+            <span className="font-mono text-xs font-bold text-slate-500 uppercase tracking-widest">
+              SLIDE 07 / GET IN TOUCH
+            </span>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           
-          {/* Left Column: Heading & Note (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <h2
-              className="anim-contact font-display font-black leading-tight tracking-tight"
-              style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)", color: "var(--text-theme)" }}
-            >
-              Let&apos;s discuss new engineering{" "}
-              <span className="text-blue-600 dark:text-blue-400">
-                opportunities &amp; ideas.
-              </span>
-            </h2>
+          {/* Left Column: Heading & Text */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-block px-4 py-1 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-xs">
+              Feel Free To Reach Out!
+            </div>
 
-            <p className="anim-contact text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-              I am actively seeking Software Engineering internships, full-time roles, and technical collaborations in distributed backends, AI applications, and full-stack engineering. Feel free to reach out directly via email, phone, or WhatsApp.
+            <h3
+              className="font-display font-black tracking-tight leading-[1.1] uppercase"
+              style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.4rem)" }}
+            >
+              Let&apos;s Build Something{" "}
+              <span className="text-[#1D2D50] dark:text-blue-400 underline decoration-blue-500/40 decoration-wavy">
+                Impactful
+              </span>{" "}
+              Together.
+            </h3>
+
+            <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              I am actively open to <strong>Software Engineering full-time roles &amp; internships</strong> across Full-Stack Development, Backend Systems, and AI/GenAI applications. Reach out via email, phone, or LinkedIn!
             </p>
 
-            {/* Quick Action Buttons */}
-            <div className="anim-contact flex flex-wrap gap-3 pt-2">
-              <a
-                href="mailto:mauryadarsh9140@gmail.com"
-                className="pro-btn bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20"
-              >
+            {/* Quick action buttons */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href="mailto:mauryadarsh9140@gmail.com" className="btn-navy">
                 <Mail className="w-4 h-4" />
-                <span>Send Email</span>
+                <span>Send Direct Email</span>
               </a>
 
               <a
                 href="https://wa.me/919918446020"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pro-btn bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20"
+                className="btn-dark"
               >
-                <MessageSquare className="w-4 h-4" />
-                <span>WhatsApp</span>
+                <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <span>WhatsApp (+91 9918446020)</span>
+              </a>
+            </div>
+
+            {/* Social Pills */}
+            <div className="pt-4 border-t border-[var(--border-theme)] flex flex-wrap gap-2.5">
+              <a
+                href="https://github.com/adarsh062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold transition-all"
+              >
+                <SiGithub className="w-4 h-4" />
+                <span>adarsh062</span>
               </a>
 
               <a
-                href="tel:+919918446020"
-                className="pro-btn border border-[var(--border-theme)] bg-[var(--card-theme)] text-slate-700 dark:text-slate-300 hover:bg-[var(--bg-hover-theme)]"
+                href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-[#0A66C2] dark:text-blue-400 transition-all"
               >
-                <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>Call Directly</span>
+                <FaLinkedin className="w-4 h-4" />
+                <span>LinkedIn</span>
               </a>
 
+              <a
+                href="https://leetcode.com/u/EAvlrf5Y0M/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all"
+              >
+                <SiLeetcode className="w-4 h-4 text-[#FFA116]" />
+                <span>LeetCode</span>
+              </a>
 
+              <a
+                href="https://www.codechef.com/users/adarsh_062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all"
+              >
+                <SiCodechef className="w-4 h-4 text-[#1D2D50] dark:text-blue-400" />
+                <span>CodeChef</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Contact Cards Grid (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          {/* Right Column: Contact Cards */}
+          <div className="lg:col-span-6 space-y-4">
             
-            {/* Email Box with copy */}
-            <div
-              onClick={copyEmail}
-              className="anim-contact p-5 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs hover:border-blue-500/40 cursor-pointer transition-all flex items-center justify-between group"
-            >
-              <div className="space-y-1">
-                <span className="text-[0.7rem] font-bold text-slate-400 uppercase tracking-wider block">
-                  Email Address
-                </span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  mauryadarsh9140@gmail.com
-                </span>
-                <span className="text-[0.7rem] text-slate-500 block">
-                  Click to copy to clipboard
-                </span>
+            {/* Phone Card */}
+            <div className="pro-card p-6 flex items-center justify-between gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                    Direct Phone / WhatsApp
+                  </span>
+                  <a
+                    href="tel:+919918446020"
+                    className="font-display font-black text-lg sm:text-xl text-slate-900 dark:text-white hover:text-[#1D2D50] dark:hover:text-blue-400 transition-colors"
+                  >
+                    +91-9918446020
+                  </a>
+                </div>
               </div>
-              <div className="p-2.5 rounded-xl border border-[var(--border-theme)] bg-[var(--card-theme-muted)] text-slate-500 group-hover:text-blue-600 transition-colors">
+              <a
+                href="tel:+919918446020"
+                className="btn-outline text-xs py-2 px-3 hidden sm:inline-flex"
+              >
+                Call
+              </a>
+            </div>
+
+            {/* Email Card */}
+            <div className="pro-card p-6 flex items-center justify-between gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                    Email Address
+                  </span>
+                  <a
+                    href="mailto:mauryadarsh9140@gmail.com"
+                    className="font-display font-black text-base sm:text-lg text-slate-900 dark:text-white hover:text-[#1D2D50] dark:hover:text-blue-400 transition-colors break-all"
+                  >
+                    mauryadarsh9140@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button
+                onClick={copyEmail}
+                className="btn-outline text-xs py-2 px-3 hidden sm:inline-flex cursor-pointer"
+                title="Copy Email"
+              >
                 {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
+
+            {/* Location & Institute Card */}
+            <div className="pro-card p-6 flex items-center gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
+              <div className="w-14 h-14 rounded-full bg-[#11192C] text-blue-300 flex items-center justify-center shrink-0 shadow-sm border border-blue-400/20">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                  Location &amp; Institution
+                </span>
+                <p className="font-display font-black text-base sm:text-lg text-slate-900 dark:text-white">
+                  IIIT Bhopal · Lucknow / Bhopal, India
+                </p>
+                <p className="text-xs text-[#1D2D50] dark:text-blue-400 font-semibold mt-0.5">
+                  Available for Relocation &amp; Remote Roles Worldwide
+                </p>
               </div>
             </div>
 
-            {/* Phone */}
-            <div className="anim-contact p-5 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs flex items-center justify-between">
-              <div className="space-y-1">
-                <span className="text-[0.7rem] font-bold text-slate-400 uppercase tracking-wider block">
-                  Phone / WhatsApp
-                </span>
-                <a
-                  href="tel:+919918446020"
-                  className="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 transition-colors"
-                >
-                  +91 99184 46020
-                </a>
-                <span className="text-[0.7rem] text-slate-500 block">
-                  Available for calls &amp; WhatsApp
-                </span>
+            {/* Single Resume Card */}
+            <div className="pro-card p-6 bg-[#1D2D50] text-white shadow-lg shadow-[#1D2D50]/25 border-blue-400/20">
+              <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider mb-2 text-blue-200">
+                <FileText className="w-4 h-4" />
+                <span>Resume</span>
               </div>
-              <div className="p-2.5 rounded-xl border border-[var(--border-theme)] bg-[var(--card-theme-muted)] text-slate-500">
-                <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              </div>
+              <h4 className="font-display font-black text-lg mb-3">
+                View Official Resume (Google Drive)
+              </h4>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-white text-[#1D2D50] text-xs font-extrabold hover:bg-blue-50 transition-all w-full sm:w-auto inline-flex"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Open Resume</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </div>
 
-            {/* Location */}
-            <div className="anim-contact p-5 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs flex items-center justify-between">
-              <div className="space-y-1">
-                <span className="text-[0.7rem] font-bold text-slate-400 uppercase tracking-wider block">
-                  Location
-                </span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 block">
-                  Bhopal, Madhya Pradesh, India
-                </span>
-                <span className="text-[0.7rem] text-slate-500 block">
-                  IIIT Bhopal Campus · Open to Relocation &amp; Remote
-                </span>
-              </div>
-              <div className="p-2.5 rounded-xl border border-[var(--border-theme)] bg-[var(--card-theme-muted)] text-slate-500">
-                <MapPin className="w-4 h-4 text-rose-500" />
-              </div>
-            </div>
-
-            {/* Profiles */}
-            <div className="anim-contact p-5 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs flex flex-col gap-3">
-              <span className="text-[0.7rem] font-bold text-slate-400 uppercase tracking-wider">
-                Profiles &amp; Coding Portals
+            {/* Signoff */}
+            <div className="text-center pt-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                — THANKS FOR VISITING! —
               </span>
-              <div className="flex items-center gap-4 flex-wrap">
-                <a
-                  href="https://github.com/adarsh062"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 transition-colors"
-                >
-                  <SiGithub className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/adarsh-maurya-64077629/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0a66c2] hover:underline"
-                >
-                  <FaLinkedin className="w-3.5 h-3.5" />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
-                </a>
-
-                <a
-                  href="https://codolio.com/profile/adarsh062"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
-                >
-                  <FaCode className="w-3.5 h-3.5" />
-                  <span>Codolio</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
-                </a>
-              </div>
             </div>
 
           </div>

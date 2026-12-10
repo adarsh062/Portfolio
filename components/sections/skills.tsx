@@ -1,213 +1,135 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Code, Database, Layout, Terminal, Brain, Award } from "lucide-react"
-
-gsap.registerPlugin(ScrollTrigger)
+import { Code, Terminal, Database, Cpu, Cloud, BookOpen, Sparkles } from "lucide-react"
 
 const skillCategories = [
   {
-    icon: <Code className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    title: "Languages",
-    skills: ["C++", "Java", "Python (Pandas, NumPy)", "JavaScript (ES6+)", "SQL (PostgreSQL, Window Functions)"],
+    title: "Programming Languages",
+    icon: <Code className="w-5 h-5 text-white" />,
+    skills: ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL"],
   },
   {
-    icon: <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-    title: "Backend & Databases",
-    skills: ["PostgreSQL", "Supabase", "MongoDB", "Mongoose", "REST APIs", "Redis", "Node.js", "Express.js", "BullMQ"],
+    title: "Frontend Engineering",
+    icon: <Terminal className="w-5 h-5 text-white" />,
+    skills: ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
   },
   {
-    icon: <Layout className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
-    title: "Frontend & Web",
-    skills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Zustand", "HTML5 / CSS3"],
+    title: "Backend & REST APIs",
+    icon: <Database className="w-5 h-5 text-white" />,
+    skills: ["Node.js", "Express.js", "FastAPI", "Flask", "Spring Boot", "REST APIs"],
   },
   {
-    icon: <Terminal className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
-    title: "DevOps & Tools",
-    skills: ["Git", "GitHub", "Docker", "GitHub Actions", "CI/CD", "Render", "Linux"],
+    title: "AI & GenAI Systems",
+    icon: <Cpu className="w-5 h-5 text-white" />,
+    skills: ["Retrieval-Augmented Generation (RAG)", "LLM APIs", "ChromaDB", "Vector Search", "Prompt Engineering", "Scikit-learn", "CatBoost"],
   },
   {
-    icon: <Brain className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-    title: "AI / ML & Analytics",
-    skills: ["Machine Learning", "CatBoost", "LLM Integration", "Prompt Engineering", "Exploratory Data Analysis (EDA)", "Statistical Modeling"],
-  },
-]
-
-const certifications = [
-  {
-    title: "Software Engineering Job Simulation",
-    issuer: "Forage",
-    detail: "Built REST APIs and Kafka real-time streaming workflows.",
+    title: "Databases, Cloud & DevOps",
+    icon: <Cloud className="w-5 h-5 text-white" />,
+    skills: ["PostgreSQL", "MySQL", "Amazon DynamoDB", "Redis", "Docker", "AWS S3", "AWS EC2", "CI/CD", "Git", "GitHub"],
   },
   {
-    title: "Multi Cloud + DevOps Bootcamp",
-    issuer: "Bootcamp",
-    detail: "Mastered Docker, cloud deployment strategies, and CI/CD pipelines.",
+    title: "Computer Science Fundamentals",
+    icon: <BookOpen className="w-5 h-5 text-white" />,
+    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "System Design"],
   },
-]
-
-const marqueeItems = [
-  { label: "React", color: "#61DAFB" },
-  { label: "TypeScript", color: "#3178C6" },
-  { label: "Node.js", color: "#539E43" },
-  { label: "Next.js", color: "#000000" },
-  { label: "Python", color: "#F4C430" },
-  { label: "FastAPI", color: "#059669" },
-  { label: "PostgreSQL", color: "#336791" },
-  { label: "Redis", color: "#DC2626" },
-  { label: "Docker", color: "#2496ED" },
-  { label: "CatBoost", color: "#F59E0B" },
-  { label: "Supabase", color: "#3ECF8E" },
-  { label: "MongoDB", color: "#10B981" },
-  { label: "Tailwind CSS", color: "#38BDF8" },
-  { label: "C++", color: "#00599C" },
 ]
 
 export function Skills() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const marqueeRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!contentRef.current || !sectionRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current!.querySelectorAll(".anim-skill"),
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 78%",
-            toggleActions: "play none none none",
-          },
-        }
-      )
-      const el = marqueeRef.current?.querySelector(".marquee-track") as HTMLElement | null
-      if (el) gsap.to(el, { xPercent: -50, duration: 28, ease: "none", repeat: -1 })
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
-
   return (
     <section
-      ref={sectionRef}
       id="skills"
+      className="relative z-10 py-20 lg:py-28 border-t border-[var(--border-theme)]"
       style={{
         background: "var(--background-theme)",
         color: "var(--text-theme)",
-        borderTop: "1px solid var(--border-theme)",
       }}
-      className="relative z-10 overflow-hidden"
     >
-      <div ref={contentRef} className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-20 lg:pt-28 pb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         
-        {/* ── Section label ── */}
-        <div className="anim-skill flex items-center gap-3 mb-10">
-          <span className="text-xs font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400">
-            04 / Technical Skills
-          </span>
-          <div className="flex-1 h-px bg-[var(--border-theme)]" />
-        </div>
-
-        <div className="mb-14">
-          <h2
-            className="anim-skill font-display font-black leading-tight tracking-tight mb-4"
-            style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)", color: "var(--text-theme)" }}
-          >
-            Technical toolkit &amp;{" "}
-            <span className="text-blue-600 dark:text-blue-400">
-              core competencies.
+        {/* Slide Header */}
+        <div className="flex items-center justify-between gap-4 mb-12 pb-4 border-b border-[var(--border-theme)]">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-1 bg-[#1D2D50] dark:bg-blue-500 rounded-full" />
+            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
+              — TECHNICAL SKILLS
+            </h2>
+          </div>
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1D2D50] dark:bg-blue-500" />
+            <span className="font-mono text-xs font-bold text-slate-500 uppercase tracking-widest">
+              SLIDE 05 / EXPERTISE
             </span>
-          </h2>
-          <p className="anim-skill text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-            A comprehensive set of modern languages, backend architectures, databases, cloud tools, and applied machine learning frameworks.
-          </p>
-        </div>
-
-        {/* Skill categories grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category) => (
-            <div
-              key={category.title}
-              className="anim-skill p-6 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs hover:border-blue-500/40 hover:shadow-md transition-all duration-300 flex flex-col gap-4"
-            >
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl border border-[var(--border-theme)] bg-[var(--card-theme-muted)]">
-                  {category.icon}
-                </div>
-                <h3 className="font-display font-bold text-base text-slate-900 dark:text-slate-100">
-                  {category.title}
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border-theme)] bg-[var(--card-theme-muted)] text-slate-700 dark:text-slate-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          {/* Certifications Card */}
-          <div className="anim-skill p-6 rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] shadow-xs hover:border-blue-500/40 hover:shadow-md transition-all duration-300 flex flex-col gap-4 md:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl border border-[var(--border-theme)] bg-[var(--card-theme-muted)]">
-                <Award className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-              </div>
-              <h3 className="font-display font-bold text-base text-slate-900 dark:text-slate-100">
-                Certifications &amp; Training
-              </h3>
-            </div>
-
-            <div className="space-y-3 pt-1">
-              {certifications.map((c) => (
-                <div key={c.title} className="text-xs space-y-0.5">
-                  <div className="font-bold text-slate-900 dark:text-slate-100">
-                    {c.title}
-                  </div>
-                  <div className="text-slate-500 font-medium">
-                    {c.issuer} — {c.detail}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
-      </div>
-
-      {/* Infinite Tech Stack Marquee */}
-      <div
-        ref={marqueeRef}
-        className="py-8 border-y border-[var(--border-theme)] bg-[var(--card-theme-muted)] overflow-hidden select-none"
-      >
-        <div className="marquee-track flex gap-8 items-center">
-          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+        {/* 6 Category Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mb-14">
+          {skillCategories.map((cat, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] shrink-0"
+              className="pro-card p-6 flex flex-col justify-between hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all"
             >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ background: item.color }}
-              />
-              <span className="font-mono text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300">
-                {item.label}
-              </span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#1D2D50] dark:bg-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+                    {cat.icon}
+                  </div>
+                  <h3 className="font-display font-black text-base text-slate-900 dark:text-white">
+                    {cat.title}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-[var(--border-theme)]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
+
+        {/* Highlight Banner: Problem Solving */}
+        <div className="pro-card p-7 sm:p-8 bg-gradient-to-r from-[#1D2D50]/10 via-blue-500/5 to-transparent border-[#1D2D50]/30 dark:border-blue-500/35 grid md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-8 space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white text-xs font-black uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>DSA &amp; Competitive Programming</span>
+            </div>
+            <h4 className="font-display font-black text-xl text-slate-900 dark:text-white">
+              400+ Problems Solved Across LeetCode, CodeChef &amp; GeeksforGeeks
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Consistently practicing data structures, dynamic programming, graph algorithms, and system design. Rated 1613 on LeetCode (Top 16% globally) and 1619 on CodeChef (3-Star Rated).
+            </p>
+          </div>
+
+          <div className="md:col-span-4 flex flex-wrap md:flex-col gap-2.5 justify-end">
+            <a
+              href="https://leetcode.com/u/EAvlrf5Y0M/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-navy text-xs py-2.5 px-4 justify-center"
+            >
+              Verify on LeetCode
+            </a>
+            <a
+              href="https://www.codechef.com/users/adarsh_062"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-dark text-xs py-2.5 px-4 justify-center"
+            >
+              Verify on CodeChef
+            </a>
+          </div>
+        </div>
+
       </div>
     </section>
   )

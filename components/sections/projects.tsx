@@ -1,321 +1,275 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { ArrowUpRight, ExternalLink, CheckCircle2, Play, ChevronDown } from "lucide-react"
-import { FaGithub } from "react-icons/fa"
+import { useState } from "react"
 import Image from "next/image"
+import { ExternalLink, Database, Layers, ArrowUpRight } from "lucide-react"
+import { SiGithub } from "react-icons/si"
 
-gsap.registerPlugin(ScrollTrigger)
+type CategoryType = "ALL" | "AI & GENAI" | "FULL-STACK & BACKEND" | "DATA & ANALYTICS"
 
 interface ProjectItem {
+  id: string
   title: string
   subtitle: string
-  year: string
-  role: string
-  description: string
-  workPoints: string[]
-  tags: string[]
-  image: string
-  live: string
+  category: "AI & GENAI" | "FULL-STACK & BACKEND" | "DATA & ANALYTICS"
+  live?: string
   github: string
-  video?: string
+  techStack: string[]
+  summaryPoints: string[]
+  image?: string
+  featured?: boolean
+  hidden?: boolean
 }
 
-const projects: ProjectItem[] = [
+const allProjects: ProjectItem[] = [
   {
-    title: "Diagheal",
-    subtitle: "AI-Powered Healthcare Analytics Platform",
-    year: "2026",
-    role: "Full-Stack AI Developer",
-    description:
-      "A comprehensive medical analytics platform that automates multi-variable diagnostic record analysis, accelerates clinical triage, and delivers patient-specific health insights using CatBoost classification and LLMs.",
-    workPoints: [
-      "Conducted EDA and feature engineering on multi-variable diagnostic records.",
-      "Automated report ingestion using FastAPI and PostgreSQL.",
-      "Trained and tuned a CatBoost classification model to reduce false-positive rates and optimize prediction precision.",
-      "Integrated Groq LLM API with structured prompt engineering to analyze diagnostic patterns and generate patient insights.",
+    id: "medico",
+    title: "Medico – Clinical RAG Assistant",
+    subtitle: "Evidence-Based AI Medical Textbook Assistant",
+    category: "AI & GENAI",
+    live: "https://clinical-rag-llm-evidence-synthesiz.vercel.app/",
+    github: "https://github.com/adarsh062/Clinical-RAG-LLM-Evidence-Synthesize",
+    techStack: ["Python", "Flask", "Gemini API", "ChromaDB", "Vector Search", "SQLite"],
+    summaryPoints: [
+      "Built an AI medical search assistant, tested by 50+ real medical students, to get quick answers from textbooks instead of searching manually.",
+      "Stored and indexed 3,000+ textbook chunks in ChromaDB to retrieve the most relevant passages for any clinical question.",
+      "Grounded Gemini API responses strictly in retrieved textbook passages to prevent made-up answers.",
     ],
-    tags: ["Python", "CatBoost", "FastAPI", "Next.js", "PostgreSQL", "Groq API", "EDA", "Prompt Engineering"],
-    image: "/project_diagheal.png",
+    image: "/project_medico.jpg",
+    featured: true,
+  },
+  {
+    id: "diagheal",
+    title: "Diagheal – AI Liver Health Triage Platform",
+    subtitle: "Diagnostic Analytics & Clinical Report Summarizer",
+    category: "AI & GENAI",
     live: "https://diagheal.vercel.app/",
     github: "https://github.com/adarsh062/Diagheal",
+    techStack: ["Next.js", "Python", "FastAPI", "Scikit-learn", "CatBoost", "PostgreSQL", "LLM APIs"],
+    summaryPoints: [
+      "Built an AI liver health app so users can turn confusing liver function reports into simple, easy-to-read health summaries.",
+      "Paired CatBoost classification models with LLM prompts and FastAPI to give early liver risk checks and plain-English explanations.",
+      "Stored user inputs and results in PostgreSQL so users can view past health checks anytime.",
+    ],
+    image: "/project_diagheal.png",
+    featured: true,
   },
   {
-    title: "ShortX",
-    subtitle: "Distributed URL Shortening System",
-    year: "2026",
-    role: "Backend & Systems Engineer",
-    description:
-      "A resilient distributed URL shortening system built for high-throughput concurrency, featuring database horizontal partitioning and aggressive caching.",
-    workPoints: [
-      "Engineered a sharded database architecture using PostgreSQL with partition routing across 3 shards for horizontal scale.",
-      "Reduced redirect P95 latency by 91.5% using Redis LRU caching, verified via benchmark load tests.",
-      "Implemented Redis rate limiting and fallback strategies to maintain continuous analytical tracking during peak traffic.",
-    ],
-    tags: ["Node.js", "PostgreSQL", "Redis", "Docker", "Database Sharding", "LRU Cache", "Rate Limiting", "Benchmark Tests"],
-    image: "/image.png",
-    live: "",
+    id: "shortx",
+    title: "ShortX – URL Shortener & Redirection Service",
+    subtitle: "High-Throughput Distributed Link Management",
+    category: "FULL-STACK & BACKEND",
     github: "https://github.com/adarsh062/ShortX-URL-Shortner",
+    techStack: ["Node.js", "Express.js", "Amazon DynamoDB", "PostgreSQL", "Redis", "REST APIs"],
+    summaryPoints: [
+      "Built a low-latency URL shortening service with REST APIs to convert long URLs into compact links and track clicks.",
+      "Added in-memory Redis caching ahead of DynamoDB/PostgreSQL to reduce repeated database lookups.",
+      "Configured automated TTL expiration to purge stale links without manual cleanup.",
+    ],
+    image: "/project_shortx.jpg",
+    featured: false,
   },
   {
-    title: "LoanFlow",
-    subtitle: "Full-Stack Loan Management & Lifecycle System",
-    year: "2026",
-    role: "Full-Stack Engineer",
-    description:
-      "A production-ready loan management system orchestrating the complete credit lifecycle: borrower onboarding, automated Business Rule Engine (BRE) qualification, multi-tier approvals, disbursement, and automated repayment tracking.",
-    workPoints: [
-      "Engineered a server-side Business Rule Engine (BRE) enforcing age limits, income thresholds, employment status, and PAN format verification.",
-      "Implemented a strict 6-tier Role-Based Access Control (RBAC) architecture (Admin, Sales, Sanction, Disbursement, Collection, Borrower) with JWT and bcrypt.",
-      "Built an automated loan lifecycle state machine (PENDING → SANCTIONED → DISBURSED → CLOSED) with real-time interest and amortization calculations.",
-      "Developed an operational dashboard with repayment tracking, unique UTR validation, and automatic loan closure upon zero outstanding balance.",
+    id: "hrms",
+    title: "HRMS-App – Recruitment & Employee Backend",
+    subtitle: "Enterprise Java & Spring Boot Management Service",
+    category: "FULL-STACK & BACKEND",
+    github: "https://github.com/adarsh062/hmrs-app",
+    techStack: ["Java", "Spring Boot", "JPA", "Hibernate", "PostgreSQL", "JUnit 5", "AWS S3", "AWS EC2"],
+    summaryPoints: [
+      "Built a Human Resource Management backend using Java and Spring Boot to manage job postings and candidate tracking.",
+      "Used AWS S3 for resume PDF storage and deployed the backend service on AWS EC2.",
+      "Added DTO input validation and JUnit 5 unit tests with PostgreSQL ACID transactions.",
     ],
-    tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Zustand", "RBAC", "JWT", "Zod"],
-    image: "/project_loanflow.png",
-    live: "https://loan-flow-steel.vercel.app/login",
-    github: "https://github.com/adarsh062/LoanFlow",
-    video: "https://drive.google.com/file/d/1VYZI4nh_6a1gO58Pcj-XOXVC4qIkFSMz/view?usp=drive_link",
+    featured: false,
   },
   {
-    title: "AI SQL Analytics Assistant",
-    subtitle: "Natural Language to SQL & Interactive Visualization",
-    year: "2026",
-    role: "Full-Stack AI Developer",
-    description:
-      "An AI-powered web application that converts natural language into verified SQL queries, executes them on database tables, and visualizes analytical results with dynamic interactive charts and AI-generated summaries.",
-    workPoints: [
-      "Integrated Google Gemini API to translate plain English prompts into syntactically verified SQL queries.",
-      "Built an interactive analytics dashboard featuring automatic Bar, Pie & Line charts using Recharts.",
-      "Implemented strict SQL validation guardrails ensuring only safe SELECT queries can be executed.",
-      "Engineered tabular result views, query history tracking, saved query bookmarks, and responsive dark-mode UI with Next.js and shadcn/ui.",
+    id: "quick-commerce",
+    title: "Quick-Commerce Inventory Analytics",
+    subtitle: "Retail Out-of-Stock & Discount Pattern Discovery",
+    category: "DATA & ANALYTICS",
+    github: "https://github.com/adarsh062/quick-commerce-inventory-analytics",
+    techStack: ["PostgreSQL", "SQL", "Data Cleaning", "Exploratory Data Analysis (EDA)"],
+    summaryPoints: [
+      "Set up a PostgreSQL database and cleaned 3,700+ product records by fixing invalid prices, duplicates, and missing values.",
+      "Wrote SQL queries to identify high-value out-of-stock items causing lost sales opportunities and analyzed discount patterns.",
     ],
-    tags: ["Next.js", "TypeScript", "Google Gemini API", "Tailwind CSS", "shadcn/ui", "Recharts", "SQL Validation", "Zod"],
-    image: "/project_sql_assistant.png",
-    live: "https://ai-sql-assistant-rouge.vercel.app/dashboard",
-    github: "https://github.com/adarsh062/AI-SQL-Assistant",
+    featured: false,
+  },
+  {
+    id: "influencer-roi",
+    title: "Influencer Marketing Performance & Campaign ROI",
+    subtitle: "Multi-Format Marketing Conversion Analysis",
+    category: "DATA & ANALYTICS",
+    github: "https://github.com/adarsh062/Marketing-Performance-Campaign-ROI-Analysis",
+    techStack: ["MS Excel", "SQL Server (T-SQL)", "Power BI (DAX)", "Python (YouTube Data API v3, Pandas)"],
+    summaryPoints: [
+      "Evaluated 100+ creators across 3 campaign formats to measure audience engagement, conversion performance, and marketing ROI.",
+      "Built interactive Power BI and Excel reports to identify high-performing marketing channels.",
+    ],
+    featured: false,
+    hidden: true,
+  },
+  {
+    id: "imagify",
+    title: "Imagify – AI Image Generation App",
+    subtitle: "Full-Stack Text-to-Image Generation SaaS",
+    category: "AI & GENAI",
+    live: "https://imagify-5-h5iu.onrender.com",
+    github: "https://github.com/adarsh062/imagify",
+    techStack: ["MongoDB", "Express.js", "React.js", "Node.js (MERN)", "ClipDrop API"],
+    summaryPoints: [
+      "Built a full-stack text-to-image generation web app using MERN stack and external image generation APIs.",
+      "Enabled interactive credit balance tracking, prompt history, and responsive image downloads.",
+    ],
+    image: "/project_imagify.png",
+    featured: false,
   },
 ]
 
 export function Projects() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const [activeCategory, setActiveCategory] = useState<CategoryType>("ALL")
+  const categories: CategoryType[] = ["ALL", "AI & GENAI", "FULL-STACK & BACKEND", "DATA & ANALYTICS"]
 
-  const toggleExpand = (title: string) => {
-    setExpanded((prev) => ({ ...prev, [title]: !prev[title] }))
-  }
-
-  useEffect(() => {
-    if (!contentRef.current || !sectionRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current!.querySelectorAll(".anim-project"),
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.12,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 78%",
-            toggleActions: "play none none none",
-          },
-        }
-      )
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
+  const visibleProjects = allProjects.filter((p) => !p.hidden)
+  const filtered = activeCategory === "ALL"
+    ? visibleProjects
+    : visibleProjects.filter((p) => p.category === activeCategory)
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
+      className="relative z-10 py-20 lg:py-28 border-t border-[var(--border-theme)]"
       style={{
         background: "var(--background-theme)",
         color: "var(--text-theme)",
-        borderTop: "1px solid var(--border-theme)",
       }}
-      className="relative z-10"
     >
-      <div ref={contentRef} className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         
-        {/* ── Section label ── */}
-        <div className="anim-project flex items-center gap-3 mb-10">
-          <span className="text-xs font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400">
-            03 / Featured Projects
-          </span>
-          <div className="flex-1 h-px bg-[var(--border-theme)]" />
+        {/* Slide Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-4 border-b border-[var(--border-theme)]">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-1 bg-[#1D2D50] dark:bg-blue-500 rounded-full" />
+            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
+              — PORTFOLIO
+            </h2>
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`filter-pill ${
+                  activeCategory === cat
+                    ? "filter-pill-active"
+                    : "filter-pill-inactive"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="mb-14">
-          <h2
-            className="anim-project font-display font-black leading-tight tracking-tight mb-4"
-            style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)", color: "var(--text-theme)" }}
-          >
-            Scalable architectures &amp;{" "}
-            <span className="text-blue-600 dark:text-blue-400">
-              applied intelligence.
-            </span>
-          </h2>
-          <p className="anim-project text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-            Selected systems, distributed backend architectures, full-stack enterprise platforms, and machine learning solutions built with rigorous engineering standards.
-          </p>
-        </div>
-
-        {/* Project Cards List */}
-        <div className="flex flex-col gap-10">
-          {projects.map((project, idx) => (
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {filtered.map((proj) => (
             <div
-              key={project.title}
-              className="anim-project rounded-2xl border border-[var(--border-theme)] bg-[var(--card-theme)] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300"
+              key={proj.id}
+              className={`pro-card overflow-hidden flex flex-col justify-between transition-all group ${
+                proj.featured ? "border-[#1D2D50]/50 dark:border-blue-500/50 shadow-md" : ""
+              }`}
             >
-              <div className="grid lg:grid-cols-12 gap-8 items-center p-6 md:p-8">
-                
-                {/* Left: Project Details (7 cols) */}
-                <div className="lg:col-span-7 flex flex-col gap-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-4 flex-wrap mb-2">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
-                          0{idx + 1}
-                        </span>
-                        <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 dark:text-slate-100">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-xs text-slate-500 font-semibold px-2.5 py-1 rounded-md border border-[var(--border-theme)] bg-[var(--card-theme-muted)]">
-                        {project.year}
-                      </span>
+              <div>
+                {/* Visual Header / Image thumbnail */}
+                {proj.image ? (
+                  <div className="relative w-full h-44 sm:h-48 bg-slate-100 dark:bg-slate-900 border-b border-[var(--border-theme)] overflow-hidden">
+                    <Image
+                      src={proj.image}
+                      alt={proj.title}
+                      fill
+                      className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#11192C]/85 backdrop-blur-md text-[0.65rem] font-bold text-blue-300 uppercase tracking-wider">
+                      {proj.category}
                     </div>
+                  </div>
+                ) : (
+                  <div className="relative w-full h-28 bg-gradient-to-br from-[#1D2D50]/15 via-slate-100 dark:via-slate-900 to-transparent p-5 border-b border-[var(--border-theme)] flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[#1D2D50] dark:bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs">
+                      {proj.category === "DATA & ANALYTICS" ? <Database className="w-5 h-5" /> : <Layers className="w-5 h-5" />}
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#11192C] text-blue-300 text-[0.65rem] font-bold uppercase tracking-wider">
+                      {proj.category}
+                    </span>
+                  </div>
+                )}
 
-                    <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-3">
-                      {project.subtitle} · <span className="text-slate-500 font-normal">{project.role}</span>
-                    </p>
-
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {project.description}
-                    </p>
+                {/* Content Area */}
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="font-display font-black text-lg text-slate-900 dark:text-white group-hover:text-[#1D2D50] dark:group-hover:text-blue-400 transition-colors leading-tight">
+                      {proj.title}
+                    </h3>
                   </div>
 
-                  {/* Mobile View More Toggle */}
-                  <div className="md:hidden pt-1 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(project.title)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 cursor-pointer"
-                    >
-                      <span>{expanded[project.title] ? "View less details" : "View more details"}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          expanded[project.title] ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  </div>
+                  <p className="text-xs font-semibold text-[#1D2D50] dark:text-blue-400 mb-3">
+                    {proj.subtitle}
+                  </p>
 
-                  {/* Work points: Hidden on mobile unless expanded, always visible on md+ */}
-                  <div
-                    className={`space-y-2 py-1 ${
-                      expanded[project.title] ? "block" : "hidden md:block"
-                    }`}
-                  >
-                    {project.workPoints.map((point, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 mt-1 shrink-0" />
-                        <span className="text-xs md:text-[0.82rem] leading-relaxed text-slate-700 dark:text-slate-300">
-                          {point}
-                        </span>
-                      </div>
+                  {/* Summary Bullets */}
+                  <ul className="space-y-2 mb-4 text-xs text-slate-600 dark:text-slate-300">
+                    {proj.summaryPoints.map((pt, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1D2D50] dark:bg-blue-400 shrink-0 mt-1" />
+                        <span className="leading-relaxed">{pt}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.tags.map((t) => (
+                  {/* Tech stack pills */}
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-theme)]">
+                    {proj.techStack.map((tech, tIdx) => (
                       <span
-                        key={t}
-                        className="text-[0.7rem] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme-muted)] text-slate-600 dark:text-slate-300"
+                        key={tIdx}
+                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[0.68rem] font-medium text-slate-700 dark:text-slate-300"
                       >
-                        {t}
+                        {tech}
                       </span>
                     ))}
                   </div>
-
-                  {/* Action links */}
-                  <div className="flex items-center gap-3 pt-2 flex-wrap">
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    {project.video && (
-                      <a
-                        href={project.video}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg border border-blue-600/30 text-blue-600 dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-all"
-                      >
-                        <Play className="w-3.5 h-3.5 fill-current" />
-                        <span>Video Demo</span>
-                      </a>
-                    )}
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-lg border border-[var(--border-theme)] bg-[var(--card-theme)] text-slate-700 dark:text-slate-300 hover:border-blue-500/50 hover:bg-[var(--bg-hover-theme)] transition-all"
-                      >
-                        <FaGithub className="w-3.5 h-3.5" />
-                        <span>Source Code</span>
-                      </a>
-                    )}
-                  </div>
                 </div>
+              </div>
 
-                {/* Right: Project Visual Preview (5 cols) */}
-                <div className="lg:col-span-5 relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[var(--border-theme)] bg-[var(--card-theme-muted)] group">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                    {project.live ? (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-semibold text-white inline-flex items-center gap-1 bg-black/60 backdrop-blur px-3 py-1.5 rounded-lg"
-                      >
-                        <span>Visit Site</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ) : (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-semibold text-white inline-flex items-center gap-1 bg-black/60 backdrop-blur px-3 py-1.5 rounded-lg"
-                      >
-                        <span>View Repository</span>
-                        <FaGithub className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+              {/* Action Links Bar */}
+              <div className="p-5 pt-0 flex items-center gap-3">
+                {proj.live && (
+                  <a
+                    href={proj.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-[#1D2D50] hover:bg-[#274073] dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
 
+                <a
+                  href={proj.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full border border-[var(--border-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold transition-all ${
+                    proj.live ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white" : "flex-1 bg-[#11192C] text-white dark:bg-white dark:text-[#11192C]"
+                  }`}
+                >
+                  <SiGithub className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                </a>
               </div>
             </div>
           ))}
