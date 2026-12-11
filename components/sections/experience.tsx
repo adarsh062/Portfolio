@@ -1,41 +1,7 @@
 "use client"
 
 import { Calendar, MapPin, ExternalLink, Briefcase } from "lucide-react"
-
-const experiences = [
-  {
-    company: "ARK – Social Impact & Micro-Donation Platform",
-    role: "Founding Engineer & Full-Stack Tech Lead",
-    timeline: "June 2025 – September 2026",
-    location: "Remote",
-    liveLinks: [
-      { name: "betheark.tech", url: "https://betheark.tech" },
-      { name: "betheark.app", url: "https://betheark.app" },
-    ],
-    techStack: ["React.js", "Next.js", "Node.js", "PostgreSQL", "Supabase", "REST APIs", "Git", "GitHub"],
-    points: [
-      "Built a micro-donation and social impact platform for 300+ active users to support verified local NGOs and track campaign progress.",
-      "Tracked donation button clicks against completed payments to find checkout drop-off points and improve conversion.",
-      "Built an admin dashboard showing total funds raised, active vs. inactive donors, and Excel exports for campaign tracking.",
-      "Optimized slow PostgreSQL queries using indexes and parallel loading, cutting dashboard data load size by around 80%.",
-    ],
-    featured: true,
-  },
-  {
-    company: "QuickIntell",
-    role: "Full Stack Development Intern",
-    timeline: "January 2026 – March 2026",
-    location: "Remote",
-    liveLinks: [],
-    techStack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "REST APIs", "Docker", "Docker Compose"],
-    points: [
-      "Built and connected Next.js pages with PostgreSQL REST APIs so client dashboards display updated live records.",
-      "Used Docker containers to run services locally and avoid setup mismatches across team members' machines.",
-      "Fixed data-fetching and UI bugs so dashboard pages load faster and work smoothly.",
-    ],
-    featured: false,
-  },
-]
+import { EXPERIENCES } from "@/data/portfolio"
 
 export function Experience() {
   return (
@@ -74,7 +40,7 @@ export function Experience() {
 
         {/* Experience Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          {experiences.map((exp, idx) => (
+          {EXPERIENCES.map((exp, idx) => (
             <div
               key={idx}
               className={`pro-card p-6 sm:p-8 flex flex-col justify-between transition-all ${
@@ -106,7 +72,6 @@ export function Experience() {
                   </div>
                 </div>
 
-                {/* Live links if available */}
                 {exp.liveLinks.length > 0 && (
                   <div className="flex items-center gap-3 my-3 flex-wrap">
                     {exp.liveLinks.map((link, lIdx) => (
@@ -124,7 +89,6 @@ export function Experience() {
                   </div>
                 )}
 
-                {/* Bullet points */}
                 <ul className="space-y-2.5 mt-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                   {exp.points.map((pt, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-2.5">
@@ -135,7 +99,6 @@ export function Experience() {
                 </ul>
               </div>
 
-              {/* Tech stack tags */}
               <div className="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-[var(--border-theme)]">
                 {exp.techStack.map((tech, tIdx) => (
                   <span

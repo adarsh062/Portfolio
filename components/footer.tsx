@@ -1,8 +1,7 @@
 "use client"
 
 import { ArrowUp, ArrowUpRight } from "lucide-react"
-
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
+import { LINKS, PROFILE } from "@/data/portfolio"
 
 export function Footer() {
   const scrollToTop = () => {
@@ -22,14 +21,14 @@ export function Footer() {
         {/* Brand */}
         <div className="flex items-center gap-3">
           <span className="w-8 h-8 rounded-xl bg-[#1D2D50] text-white flex items-center justify-center font-black text-xs">
-            AM
+            {PROFILE.initials}
           </span>
           <div>
             <span className="font-display text-base font-black text-slate-900 dark:text-white block leading-tight">
-              Adarsh Maurya
+              {PROFILE.fullName}
             </span>
             <span className="text-slate-500 dark:text-slate-400 text-xs">
-              Full-Stack &amp; AI Developer · IIIT Bhopal &apos;27
+              {PROFILE.footerSubtitle}
             </span>
           </div>
         </div>
@@ -37,7 +36,7 @@ export function Footer() {
         {/* Links */}
         <div className="flex items-center gap-5 text-xs font-bold">
           <a
-            href="https://github.com/adarsh062"
+            href={LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#1D2D50] dark:hover:text-blue-400 transition-colors inline-flex items-center gap-1"
@@ -47,7 +46,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+            href={LINKS.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#0A66C2] dark:text-blue-400 hover:underline inline-flex items-center gap-1"
@@ -57,7 +56,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://leetcode.com/u/EAvlrf5Y0M/"
+            href={LINKS.leetcode}
             target="_blank"
             rel="noopener noreferrer"
             className="text-slate-700 dark:text-slate-300 hover:underline inline-flex items-center gap-1"
@@ -67,7 +66,7 @@ export function Footer() {
           </a>
 
           <a
-            href={RESUME_URL}
+            href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#1D2D50] dark:text-blue-400 hover:underline inline-flex items-center gap-1"

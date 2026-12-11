@@ -4,14 +4,13 @@ import { useState } from "react"
 import { Mail, Phone, MapPin, Copy, Check, ArrowUpRight, MessageSquare, FileText } from "lucide-react"
 import { SiGithub, SiLeetcode, SiCodechef } from "react-icons/si"
 import { FaLinkedin } from "react-icons/fa"
-
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
+import { LINKS, PROFILE } from "@/data/portfolio"
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("mauryadarsh9140@gmail.com")
+    navigator.clipboard.writeText(LINKS.email)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -45,7 +44,7 @@ export function Contact() {
 
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           
-          {/* Left Column: Heading & Text */}
+          {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-block px-4 py-1 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-xs">
               Feel Free To Reach Out!
@@ -55,49 +54,47 @@ export function Contact() {
               className="font-display font-black tracking-tight leading-[1.1] uppercase"
               style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.4rem)" }}
             >
-              Let&apos;s Build Something{" "}
+              {PROFILE.contactHeadlinePrefix}{" "}
               <span className="text-[#1D2D50] dark:text-blue-400 underline decoration-blue-500/40 decoration-wavy">
-                Impactful
+                {PROFILE.contactHeadlineHighlight}
               </span>{" "}
-              Together.
+              {PROFILE.contactHeadlineSuffix}
             </h3>
 
             <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-              I am actively open to <strong>Software Engineering full-time roles &amp; internships</strong> across Full-Stack Development, Backend Systems, and AI/GenAI applications. Reach out via email, phone, or LinkedIn!
+              {PROFILE.contactBio}
             </p>
 
-            {/* Quick action buttons */}
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href="mailto:mauryadarsh9140@gmail.com" className="btn-navy">
+              <a href={`mailto:${LINKS.email}`} className="btn-navy">
                 <Mail className="w-4 h-4" />
                 <span>Send Direct Email</span>
               </a>
 
               <a
-                href="https://wa.me/919918446020"
+                href={LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-dark"
               >
                 <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>WhatsApp (+91 9918446020)</span>
+                <span>{LINKS.whatsappLabel}</span>
               </a>
             </div>
 
-            {/* Social Pills */}
             <div className="pt-4 border-t border-[var(--border-theme)] flex flex-wrap gap-2.5">
               <a
-                href="https://github.com/adarsh062"
+                href={LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold transition-all"
               >
                 <SiGithub className="w-4 h-4" />
-                <span>adarsh062</span>
+                <span>{LINKS.githubUsername}</span>
               </a>
 
               <a
-                href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+                href={LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-[#0A66C2] dark:text-blue-400 transition-all"
@@ -107,7 +104,7 @@ export function Contact() {
               </a>
 
               <a
-                href="https://leetcode.com/u/EAvlrf5Y0M/"
+                href={LINKS.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all"
@@ -117,7 +114,7 @@ export function Contact() {
               </a>
 
               <a
-                href="https://www.codechef.com/users/adarsh_062"
+                href={LINKS.codechef}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all"
@@ -128,10 +125,8 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Contact Cards */}
+          {/* Right Column */}
           <div className="lg:col-span-6 space-y-4">
-            
-            {/* Phone Card */}
             <div className="pro-card p-6 flex items-center justify-between gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -142,22 +137,21 @@ export function Contact() {
                     Direct Phone / WhatsApp
                   </span>
                   <a
-                    href="tel:+919918446020"
+                    href={LINKS.phoneHref}
                     className="font-display font-black text-lg sm:text-xl text-slate-900 dark:text-white hover:text-[#1D2D50] dark:hover:text-blue-400 transition-colors"
                   >
-                    +91-9918446020
+                    {LINKS.phoneDisplay}
                   </a>
                 </div>
               </div>
               <a
-                href="tel:+919918446020"
+                href={LINKS.phoneHref}
                 className="btn-outline text-xs py-2 px-3 hidden sm:inline-flex"
               >
                 Call
               </a>
             </div>
 
-            {/* Email Card */}
             <div className="pro-card p-6 flex items-center justify-between gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -168,10 +162,10 @@ export function Contact() {
                     Email Address
                   </span>
                   <a
-                    href="mailto:mauryadarsh9140@gmail.com"
+                    href={`mailto:${LINKS.email}`}
                     className="font-display font-black text-base sm:text-lg text-slate-900 dark:text-white hover:text-[#1D2D50] dark:hover:text-blue-400 transition-colors break-all"
                   >
-                    mauryadarsh9140@gmail.com
+                    {LINKS.email}
                   </a>
                 </div>
               </div>
@@ -185,7 +179,6 @@ export function Contact() {
               </button>
             </div>
 
-            {/* Location & Institute Card */}
             <div className="pro-card p-6 flex items-center gap-4 hover:border-[#1D2D50] dark:hover:border-blue-400 transition-all">
               <div className="w-14 h-14 rounded-full bg-[#11192C] text-blue-300 flex items-center justify-center shrink-0 shadow-sm border border-blue-400/20">
                 <MapPin className="w-6 h-6" />
@@ -195,15 +188,14 @@ export function Contact() {
                   Location &amp; Institution
                 </span>
                 <p className="font-display font-black text-base sm:text-lg text-slate-900 dark:text-white">
-                  IIIT Bhopal · Lucknow / Bhopal, India
+                  {PROFILE.location}
                 </p>
                 <p className="text-xs text-[#1D2D50] dark:text-blue-400 font-semibold mt-0.5">
-                  Available for Relocation &amp; Remote Roles Worldwide
+                  {PROFILE.availability}
                 </p>
               </div>
             </div>
 
-            {/* Single Resume Card */}
             <div className="pro-card p-6 bg-[#1D2D50] text-white shadow-lg shadow-[#1D2D50]/25 border-blue-400/20">
               <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider mb-2 text-blue-200">
                 <FileText className="w-4 h-4" />
@@ -213,7 +205,7 @@ export function Contact() {
                 View Official Resume (Google Drive)
               </h4>
               <a
-                href={RESUME_URL}
+                href={LINKS.resume}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-white text-[#1D2D50] text-xs font-extrabold hover:bg-blue-50 transition-all w-full sm:w-auto inline-flex"
@@ -224,7 +216,6 @@ export function Contact() {
               </a>
             </div>
 
-            {/* Signoff */}
             <div className="text-center pt-4">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 — THANKS FOR VISITING! —

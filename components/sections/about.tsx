@@ -1,37 +1,24 @@
 "use client"
 
 import { Code2, Cpu, Database, FileText, ArrowUpRight } from "lucide-react"
+import { DSA_STATS, LINKS, PROFILE, WHAT_I_DO } from "@/data/portfolio"
 
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
-
-const whatIDo = [
-  {
-    icon: <Code2 className="w-6 h-6 text-white" />,
-    title: "Full-Stack & Systems Architecture",
-    desc: "Designing and deploying production-grade web applications with React.js, Next.js, Node.js, TypeScript, and PostgreSQL with clean REST APIs and containerized Docker workflows.",
-  },
-  {
-    icon: <Cpu className="w-6 h-6 text-white" />,
-    title: "AI & GenAI Applications",
-    desc: "Building clinical RAG assistants, vector indexing with ChromaDB, CatBoost diagnostic classifiers, and strictly grounded Gemini LLM workflows with zero hallucinations.",
-  },
-  {
-    icon: <Database className="w-6 h-6 text-white" />,
-    title: "High-Throughput Backends",
-    desc: "Optimizing PostgreSQL schemas, implementing Redis caching layers, building Spring Boot microservices on AWS, and reducing query latency and data load sizes.",
-  },
-]
-
-const funFacts = [
-  { val: "400+", label: "DSA Solved", sub: "LC, CodeChef, GFG" },
-  { val: "1619", label: "CodeChef", sub: "3-Star Rated" },
-  { val: "1613", label: "LeetCode", sub: "Top 16% Worldwide" },
-  { val: "6+", label: "Projects", sub: "Full-Stack & AI" },
-  { val: "15+", label: "Events Led", sub: "IIIT Bhopal Club" },
-  { val: "30+", label: "Team Size", sub: "Campus Leadership" },
-]
+const iconMap = {
+  code: <Code2 className="w-6 h-6 text-white" />,
+  cpu: <Cpu className="w-6 h-6 text-white" />,
+  database: <Database className="w-6 h-6 text-white" />,
+}
 
 export function About() {
+  const funFacts = [
+    { val: DSA_STATS.solvedCount, label: "DSA Solved", sub: DSA_STATS.platformsShort },
+    { val: DSA_STATS.codechefRating, label: "CodeChef", sub: `${DSA_STATS.codechefStars} Rated` },
+    { val: DSA_STATS.leetcodeRating, label: "LeetCode", sub: DSA_STATS.leetcodeTopFull },
+    { val: DSA_STATS.projectsCount, label: "Projects", sub: "Full-Stack & AI" },
+    { val: DSA_STATS.eventsLedCount, label: "Events Led", sub: "IIIT Bhopal Club" },
+    { val: DSA_STATS.clubTeamSize, label: "Team Size", sub: "Campus Leadership" },
+  ]
+
   return (
     <section
       id="about"
@@ -64,14 +51,14 @@ export function About() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>
               <h3 className="font-display font-black text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
-                Adarsh Maurya
+                {PROFILE.fullName}
               </h3>
               <p className="text-xs font-bold text-[#1D2D50] dark:text-blue-400 uppercase tracking-wider mt-1">
-                Full-Stack &amp; AI/GenAI Developer · B.Tech CSE, IIIT Bhopal
+                {PROFILE.aboutSubtitle}
               </p>
             </div>
             <a
-              href={RESUME_URL}
+              href={LINKS.resume}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-navy text-xs py-2 px-5"
@@ -82,27 +69,27 @@ export function About() {
             </a>
           </div>
           <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-            I am a Computer Science &amp; Engineering undergraduate at the <strong>Indian Institute of Information Technology (IIIT), Bhopal</strong>, passionate about Full-Stack Engineering, Backend Architecture, and Applied AI/GenAI roles. I enjoy designing reliable end-to-end systems—from profiling database indexes and building Redis-backed APIs to grounding LLM responses in vector databases.
+            {PROFILE.aboutBio}
           </p>
         </div>
 
-        {/* Dual Presentation Grid: "What I Do?" vs "Key Metrics" */}
+        {/* Dual Presentation Grid */}
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: What I Do? (7 cols) */}
+          {/* Left Column: What I Do? */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-block px-4 py-1 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-xs">
               What I Do?
             </div>
 
             <div className="space-y-4">
-              {whatIDo.map((item, i) => (
+              {WHAT_I_DO.map((item, i) => (
                 <div
                   key={i}
                   className="pro-card p-5 sm:p-6 flex items-start gap-4 transition-all hover:border-[#1D2D50] dark:hover:border-blue-400"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-[#1D2D50] dark:bg-blue-600 flex items-center justify-center shrink-0 shadow-sm">
-                    {item.icon}
+                    {iconMap[item.iconKey]}
                   </div>
                   <div>
                     <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
@@ -117,7 +104,7 @@ export function About() {
             </div>
           </div>
 
-          {/* Right Column: Key Metrics Circular Stat Grid (5 cols) */}
+          {/* Right Column: Key Highlights */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-block px-4 py-1 rounded-full bg-[#11192C] text-white dark:bg-slate-800 dark:text-blue-300 font-extrabold text-xs uppercase tracking-wider shadow-xs">
               Key Highlights

@@ -21,13 +21,12 @@ import {
 } from "lucide-react"
 import { SiGithub } from "react-icons/si"
 import { FaLinkedin } from "react-icons/fa"
+import { LINKS } from "@/data/portfolio"
 
 interface SidebarProps {
   theme: "light" | "dark"
   onToggleTheme: () => void
 }
-
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
 
 const navItems = [
   { id: "hero", label: "Home", num: "01", icon: Home },
@@ -51,7 +50,6 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
     navItems.findIndex((item) => item.id === activeSection)
   )
 
-  // Track which section is currently in view
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY
@@ -89,7 +87,6 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Shift sliding indicator & < notch smoothly to active nav item
   useEffect(() => {
     const updateIndicator = () => {
       const activeEl = itemRefs.current[activeSection]
@@ -131,12 +128,10 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
 
   return (
     <>
-      {/* ──────────────────────────────────────────────────────────────────── */}
-      {/* DESKTOP PERSISTENT LEFT SIDEBAR (Fixed Left, lg:flex)                */}
-      {/* ──────────────────────────────────────────────────────────────────── */}
+      {/* DESKTOP PERSISTENT LEFT SIDEBAR */}
       <aside className="hidden lg:flex fixed top-0 left-0 h-screen w-60 xl:w-64 bg-gradient-to-b from-[#16233F] via-[#1D2D50] to-[#131E36] text-white flex-col justify-between py-6 z-50 select-none shadow-[8px_0_30px_rgba(10,16,29,0.28)]">
         
-        {/* Top Utility Header: Slide Counter & Stepper Controls */}
+        {/* Top Utility Header */}
         <div className="px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-blue-400" />
@@ -165,9 +160,8 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
           </div>
         </div>
 
-        {/* Vertical Menu Links with Sliding Highlight + Right-Side "<" Cutout */}
+        {/* Vertical Menu Links with Sliding Highlight + "<" Cutout */}
         <nav className="relative flex flex-col w-full gap-1 my-auto">
-          {/* Sliding Active Highlight Band */}
           <div
             aria-hidden="true"
             className="absolute left-0 right-0 bg-white/12 border-y border-white/10 transition-all duration-300 ease-out pointer-events-none"
@@ -176,9 +170,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
               height: `${indicatorStyle.height}px`,
             }}
           >
-            {/* Glowing left indicator bar */}
             <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-blue-400 shadow-[0_0_12px_rgba(96,165,250,0.8)]" />
-            {/* Crisp "<" cut pointing inward from the right edge of the sidebar */}
             <span
               className="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-y-[12px] border-y-transparent border-r-[13px]"
               style={{ borderRightColor: "var(--background-theme)" }}
@@ -234,10 +226,10 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
           })}
         </nav>
 
-        {/* Bottom Dock: Resume CTA + Theme Switch + Quick Links */}
+        {/* Bottom Dock */}
         <div className="px-5 pt-4 border-t border-white/10 flex flex-col gap-3">
           <a
-            href={RESUME_URL}
+            href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white text-[#1D2D50] text-xs font-extrabold tracking-wide shadow-md hover:bg-blue-50 transition-colors"
@@ -248,10 +240,9 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
           </a>
 
           <div className="flex items-center justify-between gap-2">
-            {/* Quick Icon Links */}
             <div className="flex items-center gap-1.5">
               <a
-                href="https://github.com/adarsh062"
+                href={LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -260,7 +251,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
                 <SiGithub className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+                href={LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -269,7 +260,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
                 <FaLinkedin className="w-3.5 h-3.5" />
               </a>
               <a
-                href="mailto:mauryadarsh9140@gmail.com"
+                href={`mailto:${LINKS.email}`}
                 aria-label="Email"
                 className="w-8 h-8 rounded-lg bg-white/8 hover:bg-white/18 text-blue-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
               >
@@ -277,7 +268,6 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
               </a>
             </div>
 
-            {/* Compact Theme Toggle */}
             <button
               onClick={onToggleTheme}
               aria-label="Toggle Dark/Light Mode"
@@ -299,9 +289,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
         </div>
       </aside>
 
-      {/* ──────────────────────────────────────────────────────────────────── */}
-      {/* MOBILE RESPONSIVE TOP BAR (Screens < 1024px)                         */}
-      {/* ──────────────────────────────────────────────────────────────────── */}
+      {/* MOBILE TOP BAR */}
       <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#16233F]/95 backdrop-blur-md text-white border-b border-white/10 px-4 py-3 shadow-lg flex items-center justify-between">
         <button
           onClick={() => scrollTo("hero")}
@@ -313,7 +301,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
 
         <div className="flex items-center gap-2">
           <a
-            href={RESUME_URL}
+            href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3 py-1.5 rounded-full bg-white text-[#1D2D50] text-[0.7rem] font-extrabold flex items-center gap-1 shadow-xs"
@@ -369,7 +357,7 @@ export function Sidebar({ theme, onToggleTheme }: SidebarProps) {
 
           <div className="pt-6 border-t border-white/15">
             <a
-              href={RESUME_URL}
+              href={LINKS.resume}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3 rounded-xl bg-white text-[#1D2D50] font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-lg"

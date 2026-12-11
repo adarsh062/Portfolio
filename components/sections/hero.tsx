@@ -4,15 +4,20 @@ import Image from "next/image"
 import { FileText, ArrowUpRight, Mail } from "lucide-react"
 import { SiGithub, SiLeetcode, SiCodechef } from "react-icons/si"
 import { FaLinkedin } from "react-icons/fa"
+import { DSA_STATS, LINKS, PROFILE } from "@/data/portfolio"
 
 interface HeroProps {
   theme: "light" | "dark"
   onToggleTheme: () => void
 }
 
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
-
 export function Hero({}: HeroProps) {
+  const pillClasses = {
+    primary: "px-3 py-1 rounded-md bg-[#1D2D50] text-white dark:bg-blue-600 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider",
+    secondary: "px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider",
+    outline: "px-2.5 py-1 rounded-md border border-[#1D2D50]/35 dark:border-blue-400/40 text-[#1D2D50] dark:text-blue-300 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider",
+  }
+
   return (
     <section
       id="hero"
@@ -38,18 +43,15 @@ export function Hero({}: HeroProps) {
 
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-12 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-8 items-center">
         
-        {/* ── PORTRAIT COLUMN: Appears FIRST on mobile so photo + intro fit cleanly above the fold ── */}
+        {/* ── PORTRAIT COLUMN ── */}
         <div className="order-1 lg:order-2 lg:col-span-5 relative w-full flex items-center justify-center pt-2 lg:py-6">
           <div className="relative w-[220px] h-[220px] sm:w-[290px] sm:h-[290px] lg:w-[400px] lg:h-[400px] flex items-center justify-center">
-            
-            {/* Subtle Static Border Ring */}
             <div className="absolute -inset-2 sm:-inset-3 rounded-full border border-[#1D2D50]/20 dark:border-blue-400/25 pointer-events-none" />
 
-            {/* Circular Portrait Container */}
             <div className="relative w-[204px] h-[204px] sm:w-[270px] sm:h-[270px] lg:w-[375px] lg:h-[375px] rounded-full overflow-hidden border-[5px] sm:border-[6px] border-[#1D2D50] dark:border-blue-500 bg-[#1D2D50] shadow-2xl">
               <Image
-                src="/profile.jpg"
-                alt="Adarsh Maurya"
+                src={PROFILE.profileImage}
+                alt={PROFILE.fullName}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 640px) 220px, (max-width: 1024px) 290px, 400px"
@@ -57,9 +59,8 @@ export function Hero({}: HeroProps) {
               />
             </div>
 
-            {/* Clean Static Quick-Link Icons */}
             <a
-              href="https://github.com/adarsh062"
+              href={LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
@@ -69,7 +70,7 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+              href={LINKS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
@@ -79,7 +80,7 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href="https://leetcode.com/u/EAvlrf5Y0M/"
+              href={LINKS.leetcode}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode Profile"
@@ -89,7 +90,7 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href="mailto:mauryadarsh9140@gmail.com"
+              href={`mailto:${LINKS.email}`}
               aria-label="Send Email"
               className="absolute bottom-0 right-6 sm:bottom-2 sm:right-10 lg:right-12 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1D2D50] text-white dark:bg-blue-500 flex items-center justify-center z-20 shadow-lg hover:scale-105 transition-transform border-2 border-white dark:border-slate-900"
             >
@@ -98,16 +99,14 @@ export function Hero({}: HeroProps) {
           </div>
         </div>
 
-        {/* ── TEXT COLUMN: Centered on mobile, left-aligned on desktop (7 cols) ── */}
+        {/* ── TEXT COLUMN ── */}
         <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-4 sm:gap-5">
           
-          {/* Status / Greeting Tag */}
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#1D2D50] dark:bg-blue-600 text-white font-extrabold text-[0.65rem] sm:text-xs tracking-wider uppercase shadow-xs">
             <span className="w-2 h-2 rounded-full bg-blue-300 shrink-0" />
-            <span>Open to Full-Stack &amp; SWE Roles</span>
+            <span>{PROFILE.statusBadge}</span>
           </div>
 
-          {/* Headline & Name */}
           <div className="space-y-2.5 w-full">
             <h1
               className="font-display font-black leading-[1.08] tracking-tight uppercase"
@@ -115,35 +114,29 @@ export function Hero({}: HeroProps) {
             >
               I&apos;M{" "}
               <span className="relative inline-block text-[#1D2D50] dark:text-blue-400">
-                ADARSH
+                {PROFILE.firstName}
                 <span className="absolute left-0 bottom-1 w-full h-[5px] sm:h-[6px] bg-blue-500/25 dark:bg-blue-400/30 -z-10 rounded-full" />
               </span>{" "}
-              MAURYA
+              {PROFILE.lastName}
             </h1>
 
-            {/* Role Pills */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 pt-0.5">
-              <span className="px-3 py-1 rounded-md bg-[#1D2D50] text-white dark:bg-blue-600 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider">
-                Full-Stack Developer
-              </span>
-              <span className="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider">
-                Backend &amp; AI/GenAI
-              </span>
-              <span className="px-2.5 py-1 rounded-md border border-[#1D2D50]/35 dark:border-blue-400/40 text-[#1D2D50] dark:text-blue-300 font-bold text-[0.68rem] sm:text-xs uppercase tracking-wider">
-                IIIT Bhopal &apos;27
-              </span>
+              {PROFILE.rolePills.map((pill, idx) => (
+                <span key={idx} className={pillClasses[pill.variant]}>
+                  {pill.label}
+                </span>
+              ))}
             </div>
           </div>
 
-          {/* Bio */}
           <p className="text-sm sm:text-base md:text-lg leading-relaxed max-w-xl text-slate-700 dark:text-slate-300">
-            Computer Science undergraduate at <strong className="font-bold text-slate-900 dark:text-white">IIIT Bhopal</strong>, passionate about Full-Stack Engineering, Backend Systems, and AI/GenAI applications. Building scalable web platforms, low-latency APIs, and production-ready intelligence.
+            {PROFILE.heroBio}
           </p>
 
           {/* Social Row */}
           <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-3 flex-wrap">
             <a
-              href="https://github.com/adarsh062"
+              href={LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-[0.72rem] sm:text-xs font-bold transition-colors"
@@ -153,7 +146,7 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/adarsh-maurya-640776290/"
+              href={LINKS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-[0.72rem] sm:text-xs font-bold text-[#0A66C2] dark:text-blue-400 transition-colors"
@@ -163,23 +156,23 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href="https://leetcode.com/u/EAvlrf5Y0M/"
+              href={LINKS.leetcode}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-50 dark:bg-blue-950/30 text-[#1D2D50] dark:text-blue-300 text-[0.72rem] sm:text-xs font-bold transition-colors"
             >
               <SiLeetcode className="w-3.5 h-3.5 text-[#FFA116]" />
-              <span>LeetCode (1613)</span>
+              <span>LeetCode ({DSA_STATS.leetcodeRating})</span>
             </a>
 
             <a
-              href="https://www.codechef.com/users/adarsh_062"
+              href={LINKS.codechef}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-theme)] bg-[var(--card-theme)] hover:border-[#1D2D50] dark:hover:border-blue-400 text-[0.72rem] sm:text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors"
             >
               <SiCodechef className="w-3.5 h-3.5 text-[#1D2D50] dark:text-blue-400" />
-              <span>CodeChef (3★)</span>
+              <span>CodeChef ({DSA_STATS.codechefShort})</span>
             </a>
           </div>
 
@@ -190,7 +183,7 @@ export function Hero({}: HeroProps) {
             </a>
 
             <a
-              href={RESUME_URL}
+              href={LINKS.resume}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-dark text-xs sm:text-sm py-2.5 px-5 sm:py-3 sm:px-6"
@@ -209,7 +202,7 @@ export function Hero({}: HeroProps) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-4 border-t border-[var(--border-theme)] w-full max-w-xl mt-1">
             <div className="text-center lg:text-left p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-[var(--card-theme)] sm:bg-transparent border border-[var(--border-theme)] sm:border-0">
               <div className="text-lg sm:text-xl md:text-2xl font-black font-display text-[#1D2D50] dark:text-blue-400">
-                400+
+                {DSA_STATS.solvedCount}
               </div>
               <div className="text-[0.65rem] sm:text-[0.7rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 DSA Solved
@@ -217,23 +210,23 @@ export function Hero({}: HeroProps) {
             </div>
             <div className="text-center lg:text-left p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-[var(--card-theme)] sm:bg-transparent border border-[var(--border-theme)] sm:border-0">
               <div className="text-lg sm:text-xl md:text-2xl font-black font-display text-slate-900 dark:text-white">
-                1619
+                {DSA_STATS.codechefRating}
               </div>
               <div className="text-[0.65rem] sm:text-[0.7rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                CodeChef 3★
+                CodeChef {DSA_STATS.codechefShort}
               </div>
             </div>
             <div className="text-center lg:text-left p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-[var(--card-theme)] sm:bg-transparent border border-[var(--border-theme)] sm:border-0">
               <div className="text-lg sm:text-xl md:text-2xl font-black font-display text-slate-900 dark:text-white">
-                1613
+                {DSA_STATS.leetcodeRating}
               </div>
               <div className="text-[0.65rem] sm:text-[0.7rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                Top 16% LC
+                {DSA_STATS.leetcodeTop} LC
               </div>
             </div>
             <div className="text-center lg:text-left p-2.5 sm:p-0 rounded-xl sm:rounded-none bg-[var(--card-theme)] sm:bg-transparent border border-[var(--border-theme)] sm:border-0">
               <div className="text-lg sm:text-xl md:text-2xl font-black font-display text-[#1D2D50] dark:text-blue-400">
-                6+
+                {DSA_STATS.projectsCount}
               </div>
               <div className="text-[0.65rem] sm:text-[0.7rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Projects Built

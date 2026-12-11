@@ -1,17 +1,7 @@
 "use client"
 
 import { GraduationCap, Award, BookOpen, Users, FileText, ArrowUpRight, Calendar } from "lucide-react"
-
-const RESUME_URL = "https://drive.google.com/drive/folders/1Fi-kajd5yAmFwdkFD--DqwSVqAKiGZI5"
-
-const coursework = [
-  "Data Structures & Algorithms",
-  "Object-Oriented Programming (OOP)",
-  "Database Management Systems (DBMS)",
-  "Operating Systems",
-  "Computer Networks",
-  "System Design",
-]
+import { EDUCATION, LINKS } from "@/data/portfolio"
 
 export function Education() {
   return (
@@ -43,7 +33,7 @@ export function Education() {
 
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* Left: University Degree & Core Coursework (7 cols) */}
+          {/* Left: University Degree & Core Coursework */}
           <div className="lg:col-span-7 pro-card p-7 sm:p-8 flex flex-col justify-between border-[#1D2D50]/35 dark:border-blue-500/35">
             <div>
               <div className="flex items-start gap-4 mb-6">
@@ -52,17 +42,17 @@ export function Education() {
                 </div>
                 <div>
                   <span className="inline-block px-3 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[0.68rem] font-extrabold text-[#1D2D50] dark:text-blue-300 uppercase tracking-wider mb-1.5">
-                    Undergraduate Degree
+                    {EDUCATION.badge}
                   </span>
                   <h3 className="font-display font-black text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
-                    Indian Institute of Information Technology (IIIT), Bhopal
+                    {EDUCATION.institution}
                   </h3>
                   <p className="text-sm sm:text-base font-bold text-[#1D2D50] dark:text-blue-400 mt-1.5">
-                    B.Tech in Computer Science and Engineering
+                    {EDUCATION.degree}
                   </p>
                   <div className="flex items-center gap-2 mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                     <Calendar className="w-3.5 h-3.5 text-[#1D2D50] dark:text-blue-400" />
-                    <span>Sept 2023 – June 2027</span>
+                    <span>{EDUCATION.duration}</span>
                   </div>
                 </div>
               </div>
@@ -73,7 +63,7 @@ export function Education() {
                   <span>Core Computer Science Fundamentals</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {coursework.map((subj, sIdx) => (
+                  {EDUCATION.coursework.map((subj, sIdx) => (
                     <span
                       key={sIdx}
                       className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-[var(--border-theme)]"
@@ -85,13 +75,12 @@ export function Education() {
               </div>
             </div>
 
-            {/* Single Resume CTA */}
             <div className="mt-7 pt-5 border-t border-[var(--border-theme)] flex flex-wrap items-center justify-between gap-4">
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 View academic &amp; engineering background in full detail:
               </span>
               <a
-                href={RESUME_URL}
+                href={LINKS.resume}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-navy text-xs py-2 px-5"
@@ -103,7 +92,7 @@ export function Education() {
             </div>
           </div>
 
-          {/* Right: Campus Leadership & Academic Distinctions (5 cols) */}
+          {/* Right: Campus Leadership & Academic Distinctions */}
           <div className="lg:col-span-5 flex flex-col gap-5 justify-between">
             <div className="pro-card p-6 sm:p-7 flex-1 flex flex-col justify-center">
               <div className="flex items-start gap-4">
@@ -112,13 +101,13 @@ export function Education() {
                 </div>
                 <div>
                   <span className="text-[0.68rem] font-extrabold uppercase tracking-wider text-[#1D2D50] dark:text-blue-400">
-                    Campus Leadership
+                    {EDUCATION.leadership.badge}
                   </span>
                   <h4 className="font-display font-black text-lg text-slate-900 dark:text-white mt-0.5">
-                    Club Lead, IIIT Bhopal
+                    {EDUCATION.leadership.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    Led a 30+ member student team and organized 15+ college events and technical workshops across the institute.
+                    {EDUCATION.leadership.desc}
                   </p>
                 </div>
               </div>
@@ -131,13 +120,13 @@ export function Education() {
                 </div>
                 <div>
                   <span className="text-[0.68rem] font-extrabold uppercase tracking-wider text-[#1D2D50] dark:text-blue-400">
-                    Academic Honors
+                    {EDUCATION.honors.badge}
                   </span>
                   <h4 className="font-display font-black text-lg text-slate-900 dark:text-white mt-0.5">
-                    Top CSE Department Distinctions
+                    {EDUCATION.honors.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    Highest marks in CSE department in Entrepreneurship Development; A+ grades in Effective Communication and Soft Skills.
+                    {EDUCATION.honors.desc}
                   </p>
                 </div>
               </div>

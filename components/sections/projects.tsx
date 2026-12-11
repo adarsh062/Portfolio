@@ -4,134 +4,15 @@ import { useState } from "react"
 import Image from "next/image"
 import { ExternalLink, Database, Layers, ArrowUpRight } from "lucide-react"
 import { SiGithub } from "react-icons/si"
+import { PROJECTS } from "@/data/portfolio"
 
 type CategoryType = "ALL" | "AI & GENAI" | "FULL-STACK & BACKEND" | "DATA & ANALYTICS"
-
-interface ProjectItem {
-  id: string
-  title: string
-  subtitle: string
-  category: "AI & GENAI" | "FULL-STACK & BACKEND" | "DATA & ANALYTICS"
-  live?: string
-  github: string
-  techStack: string[]
-  summaryPoints: string[]
-  image?: string
-  featured?: boolean
-  hidden?: boolean
-}
-
-const allProjects: ProjectItem[] = [
-  {
-    id: "medico",
-    title: "Medico – Clinical RAG Assistant",
-    subtitle: "Evidence-Based AI Medical Textbook Assistant",
-    category: "AI & GENAI",
-    live: "https://clinical-rag-llm-evidence-synthesiz.vercel.app/",
-    github: "https://github.com/adarsh062/Clinical-RAG-LLM-Evidence-Synthesize",
-    techStack: ["Python", "Flask", "Gemini API", "ChromaDB", "Vector Search", "SQLite"],
-    summaryPoints: [
-      "Built an AI medical search assistant, tested by 50+ real medical students, to get quick answers from textbooks instead of searching manually.",
-      "Stored and indexed 3,000+ textbook chunks in ChromaDB to retrieve the most relevant passages for any clinical question.",
-      "Grounded Gemini API responses strictly in retrieved textbook passages to prevent made-up answers.",
-    ],
-    image: "/project_medico.jpg",
-    featured: true,
-  },
-  {
-    id: "diagheal",
-    title: "Diagheal – AI Liver Health Triage Platform",
-    subtitle: "Diagnostic Analytics & Clinical Report Summarizer",
-    category: "AI & GENAI",
-    live: "https://diagheal.vercel.app/",
-    github: "https://github.com/adarsh062/Diagheal",
-    techStack: ["Next.js", "Python", "FastAPI", "Scikit-learn", "CatBoost", "PostgreSQL", "LLM APIs"],
-    summaryPoints: [
-      "Built an AI liver health app so users can turn confusing liver function reports into simple, easy-to-read health summaries.",
-      "Paired CatBoost classification models with LLM prompts and FastAPI to give early liver risk checks and plain-English explanations.",
-      "Stored user inputs and results in PostgreSQL so users can view past health checks anytime.",
-    ],
-    image: "/project_diagheal.png",
-    featured: true,
-  },
-  {
-    id: "shortx",
-    title: "ShortX – URL Shortener & Redirection Service",
-    subtitle: "High-Throughput Distributed Link Management",
-    category: "FULL-STACK & BACKEND",
-    github: "https://github.com/adarsh062/ShortX-URL-Shortner",
-    techStack: ["Node.js", "Express.js", "Amazon DynamoDB", "PostgreSQL", "Redis", "REST APIs"],
-    summaryPoints: [
-      "Built a low-latency URL shortening service with REST APIs to convert long URLs into compact links and track clicks.",
-      "Added in-memory Redis caching ahead of DynamoDB/PostgreSQL to reduce repeated database lookups.",
-      "Configured automated TTL expiration to purge stale links without manual cleanup.",
-    ],
-    image: "/project_shortx.jpg",
-    featured: false,
-  },
-  {
-    id: "hrms",
-    title: "HRMS-App – Recruitment & Employee Backend",
-    subtitle: "Enterprise Java & Spring Boot Management Service",
-    category: "FULL-STACK & BACKEND",
-    github: "https://github.com/adarsh062/hmrs-app",
-    techStack: ["Java", "Spring Boot", "JPA", "Hibernate", "PostgreSQL", "JUnit 5", "AWS S3", "AWS EC2"],
-    summaryPoints: [
-      "Built a Human Resource Management backend using Java and Spring Boot to manage job postings and candidate tracking.",
-      "Used AWS S3 for resume PDF storage and deployed the backend service on AWS EC2.",
-      "Added DTO input validation and JUnit 5 unit tests with PostgreSQL ACID transactions.",
-    ],
-    featured: false,
-  },
-  {
-    id: "quick-commerce",
-    title: "Quick-Commerce Inventory Analytics",
-    subtitle: "Retail Out-of-Stock & Discount Pattern Discovery",
-    category: "DATA & ANALYTICS",
-    github: "https://github.com/adarsh062/quick-commerce-inventory-analytics",
-    techStack: ["PostgreSQL", "SQL", "Data Cleaning", "Exploratory Data Analysis (EDA)"],
-    summaryPoints: [
-      "Set up a PostgreSQL database and cleaned 3,700+ product records by fixing invalid prices, duplicates, and missing values.",
-      "Wrote SQL queries to identify high-value out-of-stock items causing lost sales opportunities and analyzed discount patterns.",
-    ],
-    featured: false,
-  },
-  {
-    id: "influencer-roi",
-    title: "Influencer Marketing Performance & Campaign ROI",
-    subtitle: "Multi-Format Marketing Conversion Analysis",
-    category: "DATA & ANALYTICS",
-    github: "https://github.com/adarsh062/Marketing-Performance-Campaign-ROI-Analysis",
-    techStack: ["MS Excel", "SQL Server (T-SQL)", "Power BI (DAX)", "Python (YouTube Data API v3, Pandas)"],
-    summaryPoints: [
-      "Evaluated 100+ creators across 3 campaign formats to measure audience engagement, conversion performance, and marketing ROI.",
-      "Built interactive Power BI and Excel reports to identify high-performing marketing channels.",
-    ],
-    featured: false,
-    hidden: true,
-  },
-  {
-    id: "imagify",
-    title: "Imagify – AI Image Generation App",
-    subtitle: "Full-Stack Text-to-Image Generation SaaS",
-    category: "AI & GENAI",
-    live: "https://imagify-5-h5iu.onrender.com",
-    github: "https://github.com/adarsh062/imagify",
-    techStack: ["MongoDB", "Express.js", "React.js", "Node.js (MERN)", "ClipDrop API"],
-    summaryPoints: [
-      "Built a full-stack text-to-image generation web app using MERN stack and external image generation APIs.",
-      "Enabled interactive credit balance tracking, prompt history, and responsive image downloads.",
-    ],
-    image: "/project_imagify.png",
-    featured: false,
-  },
-]
 
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState<CategoryType>("ALL")
   const categories: CategoryType[] = ["ALL", "AI & GENAI", "FULL-STACK & BACKEND", "DATA & ANALYTICS"]
 
-  const visibleProjects = allProjects.filter((p) => !p.hidden)
+  const visibleProjects = PROJECTS.filter((p) => !p.hidden)
   const filtered = activeCategory === "ALL"
     ? visibleProjects
     : visibleProjects.filter((p) => p.category === activeCategory)
@@ -156,7 +37,6 @@ export function Projects() {
             </h2>
           </div>
 
-          {/* Filter Pills */}
           <div className="flex items-center gap-2 flex-wrap">
             {categories.map((cat) => (
               <button
@@ -184,7 +64,6 @@ export function Projects() {
               }`}
             >
               <div>
-                {/* Visual Header / Image thumbnail */}
                 {proj.image ? (
                   <div className="relative w-full h-44 sm:h-48 bg-slate-100 dark:bg-slate-900 border-b border-[var(--border-theme)] overflow-hidden">
                     <Image
@@ -208,7 +87,6 @@ export function Projects() {
                   </div>
                 )}
 
-                {/* Content Area */}
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h3 className="font-display font-black text-lg text-slate-900 dark:text-white group-hover:text-[#1D2D50] dark:group-hover:text-blue-400 transition-colors leading-tight">
@@ -220,7 +98,6 @@ export function Projects() {
                     {proj.subtitle}
                   </p>
 
-                  {/* Summary Bullets */}
                   <ul className="space-y-2 mb-4 text-xs text-slate-600 dark:text-slate-300">
                     {proj.summaryPoints.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2">
@@ -230,7 +107,6 @@ export function Projects() {
                     ))}
                   </ul>
 
-                  {/* Tech stack pills */}
                   <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-theme)]">
                     {proj.techStack.map((tech, tIdx) => (
                       <span
@@ -244,7 +120,6 @@ export function Projects() {
                 </div>
               </div>
 
-              {/* Action Links Bar */}
               <div className="p-5 pt-0 flex items-center gap-3">
                 {proj.live && (
                   <a
